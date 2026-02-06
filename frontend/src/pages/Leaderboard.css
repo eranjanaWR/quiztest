@@ -1,0 +1,193 @@
+.leaderboard-page {
+  min-height: 100vh;
+  padding: 2rem 1rem 3rem;
+  background: var(--body-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* ── Header ── */
+.lb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 800px;
+  width: 100%;
+}
+.lb-header-left, .lb-header-right { width: 100px; }
+.lb-header-center {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.lb-icon { font-size: 1.6rem; color: var(--neon); }
+.lb-header-center h1 {
+  font-size: 1.6rem;
+  color: var(--text);
+}
+.lb-home-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1.2rem;
+  border-radius: 10px;
+  background: var(--card-bg);
+  color: var(--text-light);
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  backdrop-filter: blur(10px);
+}
+.lb-home-btn:hover {
+  background: var(--neon);
+  color: #0a0a0f;
+  border-color: var(--neon);
+  box-shadow: var(--neon-glow);
+}
+
+/* ── Search ── */
+.lb-search-wrap {
+  position: relative;
+  max-width: 400px;
+  width: 100%;
+}
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+}
+.lb-search {
+  width: 100%;
+  padding: 0.65rem 1rem 0.65rem 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  background: var(--card-bg);
+  color: var(--text);
+  outline: none;
+  transition: border 0.2s;
+  backdrop-filter: blur(10px);
+}
+.lb-search:focus {
+  border-color: var(--neon);
+  box-shadow: 0 0 0 3px rgba(0,200,255,0.1);
+}
+.lb-search::placeholder { color: var(--text-lighter); }
+
+/* ── Table ── */
+.lb-table-wrap {
+  max-width: 800px;
+  width: 100%;
+  background: var(--card-bg);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--neon-glow);
+  overflow-x: auto;
+  backdrop-filter: blur(20px);
+}
+.lb-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.lb-table thead tr {
+  background: rgba(0, 200, 255, 0.04);
+}
+.lb-table th {
+  padding: 0.8rem 1rem;
+  text-align: left;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+.lb-table th:hover { color: var(--neon); }
+.sort-icon {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 4px;
+  font-size: 0.85rem;
+}
+
+.lb-row {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+.lb-row:hover { background: rgba(0, 200, 255, 0.03); }
+.lb-row.highlight { background: rgba(0, 200, 255, 0.06); }
+.lb-row.highlight:hover { background: rgba(0, 200, 255, 0.1); }
+.lb-row td {
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+/* Rank Badge */
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  min-width: 32px;
+}
+.rank-1 { font-size: 1.3rem; }
+.rank-2 { font-size: 1.2rem; }
+.rank-3 { font-size: 1.1rem; }
+.rank-other { color: var(--muted); font-size: 0.85rem; }
+
+.td-name { font-weight: 600; }
+.you-tag {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 20px;
+  background: var(--neon-bg);
+  color: var(--neon);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  border: 1px solid rgba(0,200,255,0.2);
+}
+
+.td-score { font-weight: 700; color: var(--neon); }
+.td-xp {
+  display: flex; align-items: center; gap: 0.3rem;
+  color: var(--warning); font-weight: 600;
+}
+.td-cat { color: var(--muted); }
+.td-date { color: var(--muted); font-size: 0.83rem; }
+
+/* ── Loading / Empty ── */
+.lb-loading, .lb-empty {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* ── Stats Bar ── */
+.lb-stats-bar {
+  display: flex;
+  gap: 2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.lb-stats-bar strong { color: var(--neon); }
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .leaderboard-page { padding: 1.2rem 0.6rem 2rem; }
+  .lb-header-center h1 { font-size: 1.3rem; }
+  .th-cat, .td-cat, .th-date, .td-date { display: none; }
+}
